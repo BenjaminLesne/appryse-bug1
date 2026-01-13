@@ -13,7 +13,7 @@ export const WebViewer = () => {
           style={{ height: "100vh", display: "flex", flexDirection: "column" }}
         >
           <div>Test </div>
-          <Document documentPath="/forms/w9.pdf" />
+          <Document documentPath="dummy-pdf.pdf" />
           <ViewerCanvas />
         </div>
       </WebViewerProvider>
