@@ -17,14 +17,13 @@ const WebViewerContext = createContext<WebViewerContextValue>({
 type WebViewerProviderProps = PropsWithChildren;
 
 export const WebViewerProvider = ({ children }: WebViewerProviderProps) => {
-  const workerPath = "lib/webviewer";
-
   // Initialize Core and DocumentViewer synchronously
   // window?.Core is guaranteed to exist since we're a child of LoadWebviewerCore
   const [state] = useState(() => {
     const CoreInstance = window?.Core!;
 
-    CoreInstance.setWorkerPath(workerPath);
+    // Per docs: setWorkerPath must point to the core folder, not the webviewer root
+    CoreInstance.setWorkerPath("/lib/webviewer/core/");
     CoreInstance.enableFullPDF();
 
     const docViewer = new CoreInstance.DocumentViewer();
