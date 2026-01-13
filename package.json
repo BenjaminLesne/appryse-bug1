@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack && npm run move-static",
     "start": "next start",
-    "move-static": "cp -a ./node_modules/@pdftron/webviewer/public/. ./public/lib/webviewer",
+    "move-static": "mkdir -p ./public/lib/webviewer && cp -a ./node_modules/@pdftron/webviewer/public/. ./public/lib/webviewer",
     "setup": "npm install && npm run move-static"
   },
   "dependencies": {
